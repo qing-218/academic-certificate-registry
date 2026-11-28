@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Certificate Registry</title>
+</head>
+<body>
+
+    <header>
+        <h1>Academic Certificate Registry</h1>
+        <p>Blockchain-Based Academic Certificate Verification</p>
+
+        <button id="connectBtn">Connect MetaMask</button>
+        <p id="walletAddress">Wallet not connected</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>1. Issuer Management</h2>
+
+            <input id="issuerAddress"
+                   placeholder="Enter issuer wallet address">
+
+            <button id="addIssuerBtn">Add Issuer</button>
+            <button id="removeIssuerBtn">Remove Issuer</button>
+            <button id="checkIssuerBtn">Check Authorization</button>
+
+            <p id="issuerResult"></p>
+        </section>
+
+        <section>
+            <h2>2. Issue Certificate</h2>
+
+            <input id="certificateId"
+                   placeholder="Certificate ID">
+
+            <input type="file" id="certificateFile">
+
+            <button id="issueBtn">Issue Certificate</button>
+        </section>
+
+        <section>
+            <h2>3. Certificate Verification</h2>
+
+            <input id="verifyId"
+                   placeholder="Certificate ID">
+
+            <input type="file" id="verifyFile">
+
+            <button id="verifyBtn">Verify Certificate</button>
+
+            <pre id="verificationResult"></pre>
+        </section>
+
+        <section>
+            <h2>4. Certificate Information</h2>
+
+            <input id="searchId"
+                   placeholder="Certificate ID">
+
+            <button id="searchBtn">Get Certificate</button>
+
+            <pre id="certificateResult"></pre>
+        </section>
+
+        <section>
+            <h2>5. Revoke Certificate</h2>
+
+            <input id="revokeId"
+                   placeholder="Certificate ID">
+
+            <button id="revokeBtn">Revoke Certificate</button>
+        </section>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
