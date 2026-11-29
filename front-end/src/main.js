@@ -3,32 +3,15 @@ import { ethers } from "ethers";
 import artifact from "./abi/AcademicCertificateRegistry.json";
 import "./style.css";
 
-// ==========================================
-// 1. Contract Configuration
-// ==========================================
-
-const CONTRACT_ADDRESS =
-    "0x8d83e728582E20821dD4C8Bc53265228CB347c49";
-
+const CONTRACT_ADDRESS = "0x8d83e728582E20821dD4C8Bc53265228CB347c49";
 const CONTRACT_ABI = artifact.abi;
-
 const SEPOLIA_CHAIN_ID = 11155111;
-
 const SEPOLIA_CHAIN_HEX = "0xaa36a7";
-
-// ==========================================
-// 2. Global Variables
-// ==========================================
 
 let provider = null;
 let signer = null;
 let contract = null;
 let currentAccount = null;
-
-
-// ==========================================
-// 3. Common Helper Functions
-// ==========================================
 
 // Display messages on the page
 function showMessage(elementId, message) {
@@ -39,7 +22,6 @@ function showMessage(elementId, message) {
     }
 }
 
-// Display errors
 function handleError(error, elementId = null) {
     console.error(error);
 
@@ -56,7 +38,6 @@ function handleError(error, elementId = null) {
     }
 }
 
-// Check whether a wallet is connected
 function checkConnection() {
     if (!contract || !signer) {
         alert("Please connect your MetaMask wallet first.");
@@ -66,7 +47,6 @@ function checkConnection() {
     return true;
 }
 
-// Validate Ethereum address
 function validateAddress(address) {
     if (!ethers.isAddress(address)) {
         throw new Error("Invalid Ethereum address.");
@@ -75,7 +55,7 @@ function validateAddress(address) {
     return ethers.getAddress(address);
 }
 
-// Generate a unique bytes32 certificate ID
+
 function generateCertificateId(id) {
     if (!id || !id.trim()) {
         throw new Error("Certificate ID cannot be empty.");
@@ -86,7 +66,6 @@ function generateCertificateId(id) {
     );
 }
 
-// Calculate SHA-256 hash of an uploaded certificate file
 async function calculateFileHash(file) {
     if (!file) {
         throw new Error("Please upload a certificate file.");
@@ -110,7 +89,6 @@ async function calculateFileHash(file) {
     return "0x" + hashHex;
 }
 
-// Submit a transaction and wait for confirmation
 async function executeTransaction(tx, description) {
     showMessage(
         "transactionResult",
@@ -137,10 +115,6 @@ async function executeTransaction(tx, description) {
     return receipt;
 }
 
-
-// ==========================================
-// 4. Connect MetaMask Wallet
-// ==========================================
 
 async function connectWallet() {
     try {
@@ -214,11 +188,6 @@ async function connectWallet() {
         handleError(error);
     }
 }
-
-
-// ==========================================
-// 5. Issuer Management
-// ==========================================
 
 // Add an authorized issuer
 async function addIssuer() {
@@ -298,11 +267,6 @@ async function checkIssuer() {
     }
 }
 
-
-// ==========================================
-// 6. Issue Academic Certificate
-// ==========================================
-
 async function issueCertificate() {
     try {
         if (!checkConnection()) return;
@@ -347,11 +311,6 @@ async function issueCertificate() {
         handleError(error, "transactionResult");
     }
 }
-
-
-// ==========================================
-// 7. Retrieve Certificate Information
-// ==========================================
 
 async function getCertificate() {
     try {
@@ -403,10 +362,6 @@ async function getCertificate() {
     }
 }
 
-
-// ==========================================
-// 8. Verify Academic Certificate
-// ==========================================
 
 async function verifyCertificate() {
     try {
@@ -465,11 +420,6 @@ async function verifyCertificate() {
     }
 }
 
-
-// ==========================================
-// 9. Revoke Academic Certificate
-// ==========================================
-
 async function revokeCertificate() {
     try {
         if (!checkConnection()) return;
@@ -499,10 +449,6 @@ async function revokeCertificate() {
     }
 }
 
-
-// ==========================================
-// 10. Wallet Account and Network Events
-// ==========================================
 
 if (window.ethereum) {
 
@@ -548,10 +494,6 @@ if (window.ethereum) {
     });
 }
 
-
-// ==========================================
-// 11. Bind HTML Buttons to Functions
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
